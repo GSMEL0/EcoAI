@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoCiclo IA</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="tag">Feira de Ciências • IA + Sustentabilidade</p>
+        <h1>EcoCiclo IA</h1>
+        <p class="subtitle">Identificação inteligente de materiais recicláveis usando câmera e Machine Learning.</p>
+      </div>
+      <div class="score-card">
+        <span>EcoPontos</span>
+        <strong id="score">0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <button id="startBtn">Iniciar câmera</button>
+        <button id="switchBtn" disabled>Trocar câmera</button>
+        <button id="resetBtn">Zerar pontos</button>
+      </div>
+
+      <div class="camera-area">
+        <div id="webcam-container" class="webcam-box">
+          <div class="placeholder">Clique em “Iniciar câmera”</div>
+        </div>
+        <div class="result-card">
+          <h2 id="materialName">Aguardando...</h2>
+          <p id="confidence">Confiança: 0%</p>
+          <div id="bin" class="bin neutral">Lixeira</div>
+          <p id="tip">Aponte a câmera para um material. Para funcionar melhor, aproxime o objeto e evite fundo muito chamativo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="info-card">
+        <h3>Como a IA ajuda?</h3>
+        <p>A IA analisa a imagem da câmera, compara com exemplos treinados e sugere o descarte correto do material.</p>
+      </article>
+      <article class="info-card">
+        <h3>Economia circular</h3>
+        <p>Em vez de descartar tudo, os materiais voltam para a cadeia produtiva, reduzindo desperdício e poluição.</p>
+      </article>
+      <article class="info-card">
+        <h3>Classe “outros”</h3>
+        <p>Objetos como faca, parede, roupa ou celular comum devem entrar em “outros”, para a IA não confundir com papel ou metal.</p>
+      </article>
+    </section>
+
+    <section class="history-card">
+      <h3>Histórico da demonstração</h3>
+      <ul id="history"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
